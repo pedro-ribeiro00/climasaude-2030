@@ -2,7 +2,9 @@
 
 ## Modelo escolhido
 
-O projeto usa o **Qwen2.5-0.5B-Instruct**, disponível no Hugging Face. Por ser pequeno, pode ser executado em CPU, sem contratar uma API paga. Ele é carregado localmente com PyTorch e Transformers depois do download inicial.
+O projeto usa o **Qwen2.5-0.5B-Instruct**, disponível no Hugging Face. Por ser pequeno, pode ser executado em CPU, sem contratar uma API paga. Ele é carregado localmente com PyTorch e Transformers depois do download inicial. O modelo possui aproximadamente 0,5 bilhão de parâmetros, seus pesos ocupam cerca de 1 GB e sua licença é Apache 2.0 ([licença](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/blob/main/LICENSE)).
+
+Uma alternativa seria o [FLAN-T5-small](https://huggingface.co/google/flan-t5-small), um modelo texto-para-texto menor, também disponível localmente sob licença Apache 2.0. O Qwen foi mantido por aceitar instruções em formato de conversa, oferecer suporte ao português e já funcionar na aplicação com CPU. O FLAN-T5-small poderia exigir menos recursos, mas não foi testado neste projeto. A comparação é baseada nas características documentadas dos modelos, não em um benchmark.
 
 ## TP4 e TP5
 
