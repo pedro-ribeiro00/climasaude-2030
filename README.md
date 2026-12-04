@@ -4,7 +4,7 @@ Projeto da disciplina **Projeto de Bloco - Inteligência Artificial Aplicada**.
 
 ## Sobre o projeto
 
-O ClimaSaúde 2030 reúne previsões do tempo e informações públicas sobre calor e saúde. O objetivo é facilitar a consulta desses conteúdos, que normalmente estão em fontes diferentes. A aplicação é educativa: não substitui alertas oficiais nem orientação médica.
+O ClimaSaúde 2030 reúne previsões do tempo e informações públicas sobre calor e saúde. O objetivo é facilitar a consulta desses conteúdos, que normalmente estão em fontes diferentes. O público principal são moradores das cidades atendidas que desejam planejar atividades ao ar livre e consultar orientações sobre calor e saúde. A aplicação é educativa: não substitui alertas oficiais nem orientação médica.
 
 ## Funcionalidades
 
@@ -19,23 +19,30 @@ O painel final utiliza uma **síntese extrativa**: apresenta as palavras e o idi
 
 ## Como executar
 
-Requer Python 3.10 ou superior. Na pasta do projeto, crie um ambiente virtual e instale as dependências:
+Requer Python 3.10 ou superior (recomenda-se 3.11 ou 3.12). Clone o repositório e entre na pasta:
+
+    git clone https://github.com/pedro-ribeiro00/climasaude-2030.git
+    cd climasaude-2030
+
+Crie um ambiente virtual e instale as dependências:
 
     python -m venv .venv
     source .venv/bin/activate
     python -m pip install -r requirements.txt
 
-No Windows, ative o ambiente com .venv\Scripts\activate.
+No Windows (PowerShell), use ` .\.venv\Scripts\Activate.ps1 ` no lugar do comando `source`. Se a ativação estiver bloqueada, use ` .\.venv\Scripts\python.exe ` no lugar de `python` e execute os módulos com `-m`.
 
 Baixe o Qwen uma vez:
 
     python -c "from huggingface_hub import snapshot_download; snapshot_download(repo_id='Qwen/Qwen2.5-0.5B-Instruct', allow_patterns=['*.json', '*.safetensors', '*.txt', '*.model', '*.tiktoken'])"
 
-Inicie a API e o Streamlit em dois terminais diferentes:
+Inicie a API e o Streamlit em dois terminais diferentes, ambos na pasta do projeto e com o ambiente virtual ativado:
 
-    uvicorn api.main:app --reload
+    python -m uvicorn api.main:app --reload
 
-    streamlit run app.py
+    python -m streamlit run app.py
+
+Abra http://localhost:8501 no navegador. Se a interface informar que a API está indisponível, confira se o primeiro terminal continua aberto. Se o modelo não estiver instalado, execute o comando de download acima no mesmo ambiente. O CSV coletado já está no repositório; não é necessário executar o scraper para o primeiro uso.
 
 A documentação das rotas está em http://127.0.0.1:8000/docs. A inferência do modelo funciona com os arquivos locais depois do download; a previsão e o scraping precisam de internet.
 
@@ -64,8 +71,8 @@ Modelo: https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct
 
 ## Documentação e testes
 
-Os documentos TDSP estão nas pastas 01_business_understanding a 05_acceptance. Os resultados de testes estão em 05_acceptance/validacao_tp5.md e 05_acceptance/evidencias/. Para repetir os testes funcionais, use scripts/validar_tp5.py e scripts/validar_interface_tp5.py após preparar o ambiente.
+Os documentos TDSP estão nas pastas 01_business_understanding a 05_acceptance. O [Project Charter](01_business_understanding/project_charter.md) também apresenta as metas e a correspondência com as etapas do CRISP-DM. O [Data Summary Report](02_data_ingest_understanding/data_summary_report.md) descreve a coleta e o uso dos dados. Os resultados de testes estão em 05_acceptance/validacao_tp5.md e 05_acceptance/evidencias/. Para repetir os testes funcionais, use scripts/validar_tp5.py e scripts/validar_interface_tp5.py após preparar o ambiente.
 
 A validação com dados externos e modelo real ocorreu em 23/11/2026. A inspeção visual no navegador e os testes de upload/download pela interface ainda estão pendentes.
 
-O projeto se relaciona ao ODS 13, com conexões aos ODS 3 e 11. O ChatGPT foi usado como apoio no planejamento, desenvolvimento e revisão; as informações apresentadas pela aplicação devem ser verificadas nas fontes.
+O projeto se relaciona ao ODS 13, com conexões aos ODS 3 e 11. A aplicação é executada localmente, sem deploy online, pois usa dois processos e um modelo com pesos locais. O ChatGPT foi usado como apoio no planejamento, desenvolvimento e revisão; as informações apresentadas pela aplicação devem ser verificadas nas fontes.
