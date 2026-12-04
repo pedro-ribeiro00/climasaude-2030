@@ -73,6 +73,6 @@ Modelo: https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct
 
 Os documentos TDSP estão nas pastas 01_business_understanding a 05_acceptance. O [Project Charter](01_business_understanding/project_charter.md) também apresenta as metas e a correspondência com as etapas do CRISP-DM. O [Data Summary Report](02_data_ingest_understanding/data_summary_report.md) descreve a coleta e o uso dos dados. Os resultados de testes estão em 05_acceptance/validacao_tp5.md e 05_acceptance/evidencias/. Para repetir os testes funcionais, use scripts/validar_tp5.py e scripts/validar_interface_tp5.py após preparar o ambiente.
 
-A validação com dados externos e modelo real ocorreu em 23/11/2026. A inspeção visual no navegador e os testes de upload/download pela interface ainda estão pendentes.
+A validação com dados externos e modelo real ocorreu em 23/11/2026. Em 04/12/2026, foi feita uma conferência no navegador em Windows com Python 3.12.10: navegação, previsão, conteúdo Web, upload/download e síntese real funcionaram. A versão FastAPI 0.128.8 foi fixada no requirements.txt após resolver um erro HTTP 500 na instalação local. Os ajustes posteriores de legenda e seleção de trechos precisam de uma última conferência.
 
 O projeto se relaciona ao ODS 13, com conexões aos ODS 3 e 11. A aplicação é executada localmente, sem deploy online, pois usa dois processos e um modelo com pesos locais. O ChatGPT foi usado como apoio no planejamento, desenvolvimento e revisão; as informações apresentadas pela aplicação devem ser verificadas nas fontes.
