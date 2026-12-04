@@ -76,3 +76,23 @@ Os documentos TDSP estão nas pastas 01_business_understanding a 05_acceptance. 
 A validação com dados externos e modelo real ocorreu em 23/11/2026. Em 04/12/2026, foi feita uma conferência no navegador em Windows com Python 3.12.10: navegação, previsão, conteúdo Web, upload/download e síntese real funcionaram. A versão FastAPI 0.128.8 foi fixada no requirements.txt após resolver um erro HTTP 500 na instalação local. Na conferência final, as legendas ficaram legíveis e a síntese com 12 trechos do Ministério da Saúde retornou um texto educativo, sem o comunicado anterior de alerta.
 
 O projeto se relaciona ao ODS 13, com conexões aos ODS 3 e 11. A aplicação é executada localmente, sem deploy online, pois usa dois processos e um modelo com pesos locais. O ChatGPT foi usado como apoio no planejamento, desenvolvimento e revisão; as informações apresentadas pela aplicação devem ser verificadas nas fontes.
+
+## Capturas da aplicação
+
+Capturas da execução local em 04/12/2026.
+
+### Início
+
+![Página inicial](screenshots/01-inicio.png)
+
+### Previsão climática
+
+![Previsão de sete dias e gráfico de temperatura](screenshots/02-previsao-climatica.png)
+
+### Conteúdo Web
+
+![Frequência de termos e nuvem de palavras](screenshots/03-conteudo-web.png)
+
+### Painel final
+
+![Síntese extrativa gerada com o Qwen local](screenshots/04-painel-final.png)
