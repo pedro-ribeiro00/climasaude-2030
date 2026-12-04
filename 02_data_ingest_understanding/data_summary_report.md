@@ -15,6 +15,8 @@ A previsão é consultada para São Paulo, Rio de Janeiro, Belo Horizonte, Bras�
 
 O script scripts/scrape_heat_content.py extrai títulos, parágrafos e itens de lista das páginas públicas. Remove elementos como navegação e scripts e descarta trechos curtos ou duplicados. Os resultados ficam em data/raw/conteudo_calor_saude.csv e data/raw/conteudo_calor_saude.txt.
 
+O Selenium não foi necessário porque os títulos, parágrafos e listas das duas fontes já estavam presentes no HTML retornado pelo Requests. O scraper procura o conteúdo em `main article`, `article`, `main` ou `body`, sem precisar clicar ou executar JavaScript. A coleta de 61 trechos confirma que foi possível extrair conteúdo com essa abordagem. São páginas públicas, sem login, e o script consulta cada fonte uma vez por execução, preservando os links para atribuição e conferência.
+
 O CSV conserva as seguintes colunas:
 
 | Coluna | Significado |
