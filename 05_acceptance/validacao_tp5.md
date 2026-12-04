@@ -45,3 +45,7 @@ Os scripts para repetir as verificações são `scripts/validar_tp5.py` e `scrip
 O navegador do Work não conseguiu acessar a aplicação local. Por isso, **não foram comprovados visualmente o layout, o menu, as capturas de tela e os botões de upload/download**. O AppTest executou o código da interface, mas não substitui essa avaliação.
 
 O painel é educativo: não identifica oficialmente ondas de calor nem oferece aconselhamento médico. Os trechos escolhidos ainda devem ser conferidos nas páginas originais.
+
+## Conferência para a entrega final - 04/12/2026
+
+Em Windows com Python 3.12.10, foi realizada uma conferência funcional no navegador. O FastAPI inicialmente retornou HTTP 500; a instalação da versão 0.128.8 resolveu o problema e `/health` retornou 200. Foram conferidos a navegação, a previsão de sete dias para São Paulo, os gráficos e a nuvem de palavras, o upload e download do CSV de exemplo (3 registros preservados) e uma síntese real do Qwen com 13 trechos do Ministério da Saúde. A síntese selecionou um comunicado anterior de alerta, e uma legenda estava truncada. Para a entrega final, foram feitos ajustes pontuais nesses dois itens. A conferência após esses ajustes ainda deve ser realizada.
