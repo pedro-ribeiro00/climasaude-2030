@@ -23,3 +23,7 @@ Os textos são divididos conforme os tokens aceitos pelo modelo, sem descartar s
 Em **23/11/2026**, foram testadas sínteses com o Qwen real em três cenários: apenas Ministério da Saúde, apenas OMS e ambas as fontes. Os resultados foram confrontados com o CSV. Os tempos e saídas estão em `05_acceptance/evidencias/api_real.json`.
 
 Fonte: https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct
+
+## Ajuste da entrega final
+
+Na conferência de 04/12/2026, o Qwen selecionou um comunicado antigo sobre uma onda de calor. Como esse trecho poderia ser confundido com a previsão atual, ele foi excluído dos candidatos à síntese no painel, mantendo o CSV original e a seleção dos demais trechos pelo modelo. Esse filtro pontual não garante a atualização ou relevância de todos os outros textos.
