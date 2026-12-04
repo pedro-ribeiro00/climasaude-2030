@@ -252,12 +252,12 @@ def render_arquivos() -> None:
 
 
 def render_projeto() -> None:
-    _titulo("Escopo, arquitetura e proximos passos")
+    _titulo("Escopo e arquitetura do projeto")
     st.subheader("Problema de negocio")
     st.write(
         "Dados climaticos e orientacoes sobre calor existem em fontes separadas. "
-        "O projeto os organiza em uma interface acessivel, com rastreabilidade e "
-        "separacao entre apresentacao, API e fontes externas."
+        "O projeto os organiza em uma interface acessivel para ajudar moradores "
+        "a planejar atividades ao ar livre e consultar orientacoes educativas."
     )
     st.subheader("Arquitetura do projeto")
     st.code(
@@ -267,7 +267,8 @@ def render_projeto() -> None:
     )
     st.subheader("Modelo local")
     st.write(
-        "O modelo local gera resumos de textos pela FastAPI. "
+        "O modelo local gera resumos de textos pela FastAPI e, no painel final, "
+        "seleciona trechos originais considerando a previsao climatica. "
         "Confira as respostas nas fontes originais."
     )
     st.markdown(
@@ -303,7 +304,12 @@ def render_dashboard() -> None:
     b.metric("Maior sensação térmica", f"{dias['sensacao_max_c'].max():.1f} °C")
     c.metric("Maior índice UV", f"{dias['uv_max'].max():.1f}")
     st.subheader("Previsão para os próximos sete dias")
-    st.line_chart(dias.set_index("data")[["temperatura_max_c", "sensacao_max_c"]])
+    grafico = dias.rename(columns={
+        "data": "Data",
+        "temperatura_max_c": "Temperatura máxima (°C)",
+        "sensacao_max_c": "Sensação térmica máxima (°C)",
+    })
+    st.line_chart(grafico.set_index("Data"), y=["Temperatura máxima (°C)", "Sensação térmica máxima (°C)"], x_label="Data", y_label="Temperatura (°C)")
     st.caption("Fonte: Open-Meteo. São previsões, sujeitas a atualização.")
 
     conteudo = _carregar_conteudo(str(CONTEUDO_CSV))
@@ -322,7 +328,8 @@ def render_dashboard() -> None:
     c1, c2 = st.columns(2)
     c1.metric("Trechos coletados", len(filtrado))
     c2.metric("Fontes selecionadas", filtrado["fonte"].nunique())
-    st.bar_chart(filtrado.groupby("fonte").size().rename("Trechos"))
+    trechos_por_fonte = filtrado.groupby("fonte").size().rename("Trechos").rename_axis("Fonte")
+    st.bar_chart(trechos_por_fonte, x_label="Fonte", y_label="Quantidade de trechos")
     st.dataframe(filtrado[["fonte", "texto", "url"]].head(10), hide_index=True, width="stretch")
 
     st.subheader("Síntese automática com IA")
