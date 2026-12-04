@@ -37,7 +37,7 @@ O IBGE foi considerado no início, mas não foi integrado à versão final. Tamb
 
 Os testes do TP5 registraram 61 trechos de duas fontes e três chamadas de síntese com tempos de 4,1 a 20,5 segundos. As saídas foram comparadas ao CSV. A meta de tempo de consulta pelo usuário ainda não foi medida e não representa um impacto já comprovado.
 
-Em 23/11/2026 houve testes funcionais com dados externos e Qwen local. A interface também foi executada pelo AppTest; a avaliação visual no navegador ficou pendente.
+Em 23/11/2026 houve testes funcionais com dados externos e Qwen local. A interface também foi executada pelo AppTest. Em 04/12/2026, a conferência no navegador confirmou a navegação, os gráficos, o upload/download e a execução da síntese local. A relevância de todos os resultados possíveis e o tempo de consulta pelo usuário não foram avaliados sistematicamente.
 
 ## ESG, ODS e metodologia
 
