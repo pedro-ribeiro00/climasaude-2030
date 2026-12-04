@@ -116,10 +116,8 @@ def render_clima() -> None:
 
     st.dataframe(df, hide_index=True, width="stretch")
     st.line_chart(
-        df.set_index("Data")[[
-            "Temperatura Maxima (°C)",
-            "Sensacao Termica Maxima (°C)",
-        ]]
+        df.set_index("Data")[["Temperatura Maxima (°C)", "Sensacao Termica Maxima (°C)"]].rename(columns={"Temperatura Maxima (°C)": "Temp. máxima", "Sensacao Termica Maxima (°C)": "Sensação térmica"}),
+        x_label="Data", y_label="Temperatura (°C)"
     )
     st.download_button(
         "Baixar previsao em CSV",
@@ -306,10 +304,10 @@ def render_dashboard() -> None:
     st.subheader("Previsão para os próximos sete dias")
     grafico = dias.rename(columns={
         "data": "Data",
-        "temperatura_max_c": "Temperatura máxima (°C)",
-        "sensacao_max_c": "Sensação térmica máxima (°C)",
+        "temperatura_max_c": "Temp. máxima",
+        "sensacao_max_c": "Sensação térmica",
     })
-    st.line_chart(grafico.set_index("Data"), y=["Temperatura máxima (°C)", "Sensação térmica máxima (°C)"], x_label="Data", y_label="Temperatura (°C)")
+    st.line_chart(grafico.set_index("Data"), y=["Temp. máxima", "Sensação térmica"], x_label="Data", y_label="Temperatura (°C)")
     st.caption("Fonte: Open-Meteo. São previsões, sujeitas a atualização.")
 
     conteudo = _carregar_conteudo(str(CONTEUDO_CSV))
@@ -335,7 +333,7 @@ def render_dashboard() -> None:
     st.subheader("Síntese automática com IA")
     st.write(
         "O modelo escolhe trechos dos textos coletados com base na previsão da cidade. "
-        "O conteúdo aparece no idioma original."
+        "O conteúdo aparece no idioma original. Os textos são educativos e não são alertas atuais."
     )
     chave_sintese = (cidade_nome, tuple(escolhidas), previsao["gerado_em_utc"],
                      tuple(filtrado["coletado_em_utc"].astype(str)))
@@ -348,7 +346,12 @@ def render_dashboard() -> None:
                 f"sensação térmica {dia.sensacao_max_c} °C, UV {dia.uv_max}"
             )
         contexto = f"Cidade: {cidade_nome}. " + " | ".join(linhas)
-        textos = [f"Fonte: {linha.fonte}. {linha.texto}" for linha in filtrado.itertuples(index=False)]
+        # Exclui o comunicado de alerta identificado na coleta, sem alterar o CSV original.
+        candidatos = filtrado[~filtrado["texto"].str.startswith("O Brasil está novamente em alerta para onda de calor", na=False)]
+        if candidatos.empty:
+            st.info("Não há trechos educativos disponíveis para a síntese.")
+            return
+        textos = [f"Fonte: {linha.fonte}. {linha.texto}" for linha in candidatos.itertuples(index=False)]
         try:
             with st.spinner("Analisando os trechos com o modelo local..."):
                 resposta = resumir_conteudo_api(textos, contexto)
@@ -362,7 +365,7 @@ def render_dashboard() -> None:
         st.write(resposta["resultado"])
         st.caption(
             f"{resposta['total_trechos']} trechos analisados em {resposta['total_blocos']} blocos. "
-            "Confira a fonte e a data do texto. A previsão não é um alerta oficial."
+            "Os textos são de uma coleta anterior e não informam alertas atuais. Confira a fonte original."
         )
 
     st.caption("Coleta dos textos (UTC): " + ", ".join(
